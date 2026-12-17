@@ -47,16 +47,18 @@
     }
   </script>
 
-  <link rel="stylesheet" href="assets/css/style.css?v=21">
+  <link rel="stylesheet" href="assets/css/style.css?v=27">
   <meta name="theme-color" content="#0c0c0b">
 
-  <script defer src="assets/js/theme.js?v=19"></script>
-  <script defer src="assets/js/arm.js?v=21"></script>
+  <script defer src="assets/js/theme.js?v=26"></script>
+  <link rel="preload" as="image" href="assets/images/home/arm-mobile.jpg" media="(max-width: 740px)">
+  <link rel="preload" as="image" href="assets/images/home/arm.png" media="(min-width: 741px)">
+  <script defer src="assets/js/arm.js?v=23"></script>
 </head>
 
 <body class="home">
   <header>
-    <a href="index.html" aria-label="Sheelendra home">
+    <a href="/" aria-label="Sheelendra home">
       <svg width="26" height="26" viewBox="0 0 64 64" aria-hidden="true">
         <g fill="currentColor">
           <path fill="none" stroke="currentColor" stroke-width="10" stroke-linejoin="round" d="M13 54H38L51 41 13 23 26 10H42"/>
@@ -72,10 +74,10 @@
     </a>
 
     <nav aria-label="Main">
-      <a href="index.html" aria-current="page">Home</a>
-      <a href="projects.html">Projects</a>
-      <a href="experience.html">Experience</a>
-      <a href="about.html">About</a>
+      <a href="/" aria-current="page">Home</a>
+      <a href="/experience">Experience</a>
+      <a href="/projects">Projects</a>
+      <a href="/about">About</a>
     </nav>
 
     <button aria-label="Light theme" aria-pressed="false">
@@ -146,10 +148,12 @@
       </div>
 
       <button class="arm" type="button" aria-label="Move the robotic arm">
-        <picture>
-          <source media="(max-width: 740px)" srcset="assets/images/home/arm-mobile.jpg">
-          <img src="assets/images/home/arm.png" alt="Technical illustration of an articulated robotic arm">
-        </picture>
+        <noscript>
+          <picture>
+            <source media="(max-width: 740px)" srcset="assets/images/home/arm-mobile.jpg">
+            <img src="assets/images/home/arm.png" alt="Technical illustration of an articulated robotic arm">
+          </picture>
+        </noscript>
       </button>
     </section>
 
@@ -170,25 +174,25 @@
             <small>Jul to Aug 2025</small>
           </li>
         </ol>
-        <a href="experience.html">View experience →</a>
+        <a href="/experience">View experience →</a>
       </section>
       <section>
         <h2>Projects</h2>
         <ol>
 
           <li>
-            <h3><a href="projects.html#warehouse">Rovexa</a></h3>
+            <h3><a href="/projects#warehouse">Rovexa</a></h3>
             <p>My warehouse robot finds a new route if it gets lost.</p>
             <small>Nov 2026</small>
           </li>
 
           <li>
-            <h3><a href="projects.html#cureva">Cureva</a></h3>
+            <h3><a href="/projects#cureva">Cureva</a></h3>
             <p>Doctors dictate in Hindi or Hinglish. Cureva writes the notes.</p>
             <small>Jun 2026</small>
           </li>
         </ol>
-        <a href="projects.html">View all projects →</a>
+        <a href="/projects">View all projects →</a>
       </section>
     </div>
   </main>

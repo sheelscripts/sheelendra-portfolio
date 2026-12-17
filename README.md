@@ -17,10 +17,10 @@ Open `index.html` in a browser. The site uses plain HTML, CSS and JavaScript, so
 To preview it over HTTP, run this command from the repository root with Python 3 installed.
 
 ```sh
-python3 -m http.server 8173 --bind 127.0.0.1
+python3 serve.py
 ```
 
-Open [localhost:8173](http://127.0.0.1:8173/). Press Ctrl+C in the terminal to stop the server.
+Open [localhost:8180](http://127.0.0.1:8180/). Press Ctrl+C in the terminal to stop the server.
 
 ## How the arm moves
 
@@ -53,10 +53,14 @@ Each page has its own HTML file. If you change the navigation, update the header
 │   ├── PRODUCT.md
 │   └── screenshots/
 ├── README.md
+├── serve.py
+├── vercel.json
 ├── robots.txt
 └── sitemap.xml
 ```
 
 ## Deploy
+
+The header links to `/`, `/experience`, `/projects` and `/about`. Vercel reads the clean URL settings in `vercel.json`. On other hosts, map those paths to their corresponding HTML files and redirect the old URLs. Use `serve.py` only for local previews.
 
 Serve the four HTML files, `robots.txt`, `sitemap.xml` and the entire `assets/` directory from the site root. The production URLs use `https://sheelscript.dev/`. Keep `docs/screenshots/` in the repository so GitHub can display the previews above.

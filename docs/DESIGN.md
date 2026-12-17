@@ -6,7 +6,7 @@ Recruiters and potential collaborators should be able to scan the work on a phon
 
 ## Code structure
 
-The site opens directly from disk. Keep asset paths relative and use deferred classic scripts so the site also works without a build step. For a local HTTP preview, run `python3 -m http.server 8173 --bind 127.0.0.1` from the portfolio directory and open `http://127.0.0.1:8173/`.
+The site opens directly from disk. Keep asset paths relative and use deferred classic scripts so the site also works without a build step. For a local HTTP preview, run `python3 serve.py` from the portfolio directory and open `http://127.0.0.1:8180/`.
 
 | File | Responsibility |
 | --- | --- |
@@ -29,7 +29,7 @@ The site opens directly from disk. Keep asset paths relative and use deferred cl
 - Use semantic HTML and real links. The four pages share header markup. Apply navigation, logo and theme control changes to all four while preserving each page’s active link. Keep essential text, links and the fallback arm image usable without JavaScript.
 - Group CSS by the existing section comments. Reuse colour and easing variables. Scope page-specific rules to the nearest component. Check the cascade before moving media queries or combining selectors.
 - Keep each script’s state private inside its existing function wrapper. Load it with `defer` only where its elements exist. Use descriptive names, name time values in milliseconds and extract a helper when it isolates a distinct responsibility or removes duplication.
-- In `assets/js/arm.js`, edit `landscapeArm` and `portraitArm` for geometry. Each joint has `x`, `y`, `angle` and `path`. Keep `renderArm` and its SVG helpers independent of the DOM. Keep media-query changes, the initial hint, event handlers and the release timer in `initArm`. Preserve the shoulder → elbow → wrist nesting and the 740px breakpoint shared with CSS.
+- In `assets/js/arm.js`, edit `landscapeArm` and `portraitArm` for geometry. Each joint has `x`, `y`, `angle` and `path`. Keep `renderArm` and its SVG helpers independent of the DOM. Keep media-query changes, event handlers and the release timer in `initArm`. Preserve the shoulder → elbow → wrist nesting and the 740px breakpoint shared with CSS.
 - When adding an entry, copy the closest matching article or profile row. Check the image selector in both CSS and `assets/js/image-reveal.js` if you change nesting. Keep the observer’s one-time behaviour and visible fallback.
 - Before retiring an asset, check HTML, CSS, JavaScript, social metadata and both viewport variants. Keep scratch files and OS metadata outside the site directory.
 
@@ -76,7 +76,7 @@ Use 6px corners on project images and photos. For About and Experience use `img.
 
 ### Home robot
 
-The copy sets the hero height. On desktop, the SVG and fallback image share `translate: 19px -4%`, `scale: 1.134` and `transform-origin: right 98%`. When resizing, preserve the visible base height and right margin, allowing growth upward and left. Check alignment again when the intro wraps.
+Keep the static picture inside `<noscript>` to prevent a flash before the SVG loads. After the fade, let the arm reach once unless the visitor has already interacted or prefers reduced motion. The copy sets the hero height. On desktop, the SVG and fallback image share `translate: 19px -4%`, `scale: 1.134` and `transform-origin: right 98%`. When resizing, preserve the visible base height and right margin, allowing growth upward and left. Check alignment again when the intro wraps.
 
 Keep the portrait asset and separate joint geometry in `assets/js/arm.js` for mobile. The hero uses 62% text and 36% artwork with a 2% gap, changing to 67% and 31% at 370px and below. Test the arm control with pointer, touch and keyboard.
 
@@ -89,7 +89,7 @@ Images fade in over 250ms and rise from 5% below at 0.97 scale over 280ms. Reduc
 ## Branding and search
 
 - Use `Sheelendra | Scripts` as the homepage browser title. Prefix detail pages with the page name and a middle dot, as in `Projects · Sheelendra | Scripts`.
-- Use `https://sheelscript.dev/` for the home canonical URL and the actual .html path for detail pages. Omit theme parameters, preview parameters and fragments from canonical and Open Graph URLs.
+- Use `https://sheelscript.dev/` for the home canonical URL and the extensionless paths `/experience`, `/projects` and `/about` for detail pages. Omit theme parameters, preview parameters and fragments from canonical and Open Graph URLs.
 - Give each page a specific description and matching social preview metadata. Keep the homepage WebSite and Person JSON-LD consistent with the visible profile. Update `sitemap.xml` when pages change and keep its URL in `robots.txt`.
 - Keep the header mark, `assets/icons/favicon.svg`, 48px `assets/icons/favicon.png` and 180px `assets/icons/apple-touch-icon.png` in sync. Preserve the extra padding in the two browser favicons. The header and touch icon use the larger mark.
 

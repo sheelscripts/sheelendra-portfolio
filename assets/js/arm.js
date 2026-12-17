@@ -150,16 +150,16 @@
       arm.innerHTML = renderArm(portrait.matches ? portraitArm : landscapeArm);
     }
 
+    drawArm();
+    portrait.addEventListener('change', drawArm);
+
     function moveArm(durationMs) {
       clearTimeout(releaseTimer);
       arm.classList.add('moving');
       releaseTimer = setTimeout(() => arm.classList.remove('moving'), durationMs);
     }
 
-    drawArm();
-    portrait.addEventListener('change', drawArm);
-
-    // The button animates once. Resizing only replaces the drawing inside it.
+    // Only the initial fade triggers a reach. User input takes priority.
     const hint = () => moveArm(300);
     const cancelHint = () => arm.removeEventListener('animationend', hint);
 

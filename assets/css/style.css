@@ -438,6 +438,12 @@ h1 .opening {
 }
 
 @media (min-width: 741px) {
+  .hero h1 {
+    position: relative;
+    top: .5rem;
+  }
+
+
   .arm :is(svg, img) {
     translate: 19px -4%;
     transform-origin: right 98%;
@@ -474,12 +480,19 @@ h1 .opening {
   width: 100%;
   object-position: right center;
   object-fit: contain;
-  mix-blend-mode: screen;
   filter: contrast(1.1);
 }
 
-.light .arm :is(svg, img) {
+/* Blend the fading container with the page throughout the entrance. */
+.arm {
+  mix-blend-mode: screen;
+}
+
+.light .arm {
   mix-blend-mode: multiply;
+}
+
+.light .arm :is(svg, img) {
   filter: invert(1) contrast(1.1);
 }
 
@@ -551,10 +564,11 @@ h1 .opening {
 @media (max-width: 740px) {
   body {
     width: 90%;
+    padding-bottom: 1rem;
   }
 
   header {
-    padding: .25rem 0;
+    padding: .5rem 0;
   }
 
   header svg {
@@ -581,9 +595,14 @@ h1 .opening {
     font-size: 12vw;
   }
 
+  main > h1 {
+    margin-block: .7em;
+  }
+
   article, .profile {
+    padding-block: 2rem;
     grid-template-columns: 1fr;
-    gap: 1rem;
+    gap: 1.25rem;
   }
 
   article img {
@@ -599,17 +618,22 @@ h1 .opening {
   }
 
   .profile {
-    gap: 1.35rem;
+    gap: 1.5rem;
   }
 
   .hero {
     grid-template-columns: 62% 36%;
     column-gap: 2%;
-    padding: 1rem 0;
+    padding: 1.5rem 0;
   }
 
   .hero h1 {
+    margin-top: 1.625rem;
     font-size: 9.5vw;
+  }
+
+  .hero .arm {
+    margin-bottom: .5rem;
   }
 
   .hero small {
@@ -644,19 +668,19 @@ h1 .opening {
 
   .overview {
     grid-template-columns: 1fr;
-    padding: .9rem 0;
+    padding: 1.3rem 0;
   }
 
   .overview section + section {
-    margin-top: 1.25rem;
+    margin-top: 1.75rem;
   }
 
   .overview li {
-    padding: .55rem 0;
+    padding: .8rem 0;
   }
 
   .overview section > a {
-    padding-top: .55rem;
+    padding-top: .75rem;
   }
 
   .overview p {
