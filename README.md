@@ -2,13 +2,13 @@
 
 I study robotics in New Delhi. My portfolio covers the navigation software I worked on at Addverb, the six-joint arm I built at INMAS, and projects like [Rovexa](https://github.com/sheelscripts/my_robot), a warehouse robot that can find a new route when it loses its place on the map.
 
-![Desktop homepage with the interactive robotic arm above the Experience and Projects sections](screenshots/desktop.jpg)
+![Desktop homepage with the interactive robotic arm above the Experience and Projects sections](docs/screenshots/desktop.jpg)
 
 ## On mobile
 
 | Home | Projects | Experience |
 | :---: | :---: | :---: |
-| ![Mobile homepage with the portrait arm](screenshots/mobile.jpg) | ![Rovexa on the Projects page in light mode](screenshots/projects.jpg) | ![Addverb internship on the Experience page](screenshots/experience.jpg) |
+| ![Mobile homepage with the portrait arm](docs/screenshots/mobile.jpg) | ![Rovexa on the Projects page in light mode](docs/screenshots/projects.jpg) | ![Addverb internship on the Experience page](docs/screenshots/experience.jpg) |
 
 ## Run it locally
 
@@ -26,10 +26,37 @@ Open [localhost:8173](http://127.0.0.1:8173/). Press Ctrl+C in the terminal to s
 
 Click the arm on the homepage or focus it and press Enter. I traced the moving parts of the drawing as SVG paths. The wrist sits inside the elbow group, so turning the elbow carries the wrist and gripper with it.
 
-At 740 pixels and below, the page switches to a portrait drawing. Each drawing has its own pivot points in [arm.js](arm.js).
+At 740 pixels and below, the page switches to a portrait drawing. Each drawing has its own pivot points in [arm.js](assets/js/arm.js).
 
 ## Updating the site
 
-Each page has its own HTML file. If you change the navigation, update the header in all four files. Shared styles live in [style.css](style.css). The [design guide](DESIGN.md) covers spacing, image sizes and checks to run before publishing.
+Each page has its own HTML file. If you change the navigation, update the header in all four files. Shared styles live in [style.css](assets/css/style.css). The [design guide](docs/DESIGN.md) covers spacing, image sizes and checks to run before publishing.
 
-The production URLs use `https://sheelscript.dev/`. When deploying, keep the HTML files at the site root alongside the styles, scripts, icons, `assets/`, `robots.txt` and `sitemap.xml`. The `screenshots/` folder supplies the images in this README.
+## Repository layout
+
+```text
+├── index.html
+├── projects.html
+├── experience.html
+├── about.html
+├── assets/
+│   ├── css/
+│   ├── js/
+│   ├── icons/
+│   └── images/
+│       ├── home/
+│       ├── projects/
+│       ├── experience/
+│       └── about/
+├── docs/
+│   ├── DESIGN.md
+│   ├── PRODUCT.md
+│   └── screenshots/
+├── README.md
+├── robots.txt
+└── sitemap.xml
+```
+
+## Deploy
+
+Serve the four HTML files, `robots.txt`, `sitemap.xml` and the entire `assets/` directory from the site root. The production URLs use `https://sheelscript.dev/`. Keep `docs/screenshots/` in the repository so GitHub can display the previews above.

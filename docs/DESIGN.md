@@ -1,6 +1,8 @@
 # Sheelendra | Scripts
 
-A robotics portfolio built from four static HTML pages. Keep the work easy to scan, with concise first-person descriptions, specific engineering decisions and measurable results where available. Use the existing pages as templates. Shared visual rules live in `style.css`.
+A robotics portfolio built from four static HTML pages. Keep the work easy to scan, with concise first-person descriptions, specific engineering decisions and measurable results where available. Use the existing pages as templates. Shared visual rules live in `assets/css/style.css`.
+
+Recruiters and potential collaborators should be able to scan the work on a phone, explore robotics, firmware and web projects on desktop, and find a direct way to get in touch. Keep the copy personal and editable in HTML.
 
 ## Code structure
 
@@ -11,12 +13,15 @@ The site opens directly from disk. Keep asset paths relative and use deferred cl
 | `index.html` | Home hero, social links, featured entries and structured data |
 | `projects.html` | Project articles and anchor IDs used by home links |
 | `experience.html`, `about.html` | Work history, education and campus roles |
-| `style.css` | Shared tokens, typography, page layouts, responsive rules and motion |
-| `theme.js` | All pages. Updates the root class, switch state and browser theme colour together |
-| `arm.js` | Home only. Contains drawing geometry, SVG rendering and arm controls |
-| `image-reveal.js` | Detail pages only. Reveals images once with IntersectionObserver |
-| `assets/` | Project graphics, photographs and both robot drawings |
-| `PRODUCT.md` | Audience, product goals and platform constraints |
+| `assets/css/style.css` | Shared tokens, typography, page layouts, responsive rules and motion |
+| `assets/js/theme.js` | All pages. Updates the root class, switch state and browser theme colour together |
+| `assets/js/arm.js` | Home only. Contains drawing geometry, SVG rendering and arm controls |
+| `assets/js/image-reveal.js` | Detail pages only. Reveals images once with IntersectionObserver |
+| `assets/images/` | Artwork and photos grouped by page |
+| `assets/icons/` | Browser and touch icons |
+| `docs/screenshots/` | GitHub README previews |
+| `docs/PRODUCT.md` | Product context for Impeccable |
+| `.impeccable/config.json` | Start new designs with a visual mockup |
 
 ## Coding guidelines
 
@@ -24,8 +29,8 @@ The site opens directly from disk. Keep asset paths relative and use deferred cl
 - Use semantic HTML and real links. The four pages share header markup. Apply navigation, logo and theme control changes to all four while preserving each page’s active link. Keep essential text, links and the fallback arm image usable without JavaScript.
 - Group CSS by the existing section comments. Reuse colour and easing variables. Scope page-specific rules to the nearest component. Check the cascade before moving media queries or combining selectors.
 - Keep each script’s state private inside its existing function wrapper. Load it with `defer` only where its elements exist. Use descriptive names, name time values in milliseconds and extract a helper when it isolates a distinct responsibility or removes duplication.
-- In `arm.js`, edit `landscapeArm` and `portraitArm` for geometry. Each joint has `x`, `y`, `angle` and `path`. Keep `renderArm` and its SVG helpers independent of the DOM. Keep media-query changes, the initial hint, event handlers and the release timer in `initArm`. Preserve the shoulder → elbow → wrist nesting and the 740px breakpoint shared with CSS.
-- When adding an entry, copy the closest matching article or profile row. Check the image selector in both CSS and `image-reveal.js` if you change nesting. Keep the observer’s one-time behaviour and visible fallback.
+- In `assets/js/arm.js`, edit `landscapeArm` and `portraitArm` for geometry. Each joint has `x`, `y`, `angle` and `path`. Keep `renderArm` and its SVG helpers independent of the DOM. Keep media-query changes, the initial hint, event handlers and the release timer in `initArm`. Preserve the shoulder → elbow → wrist nesting and the 740px breakpoint shared with CSS.
+- When adding an entry, copy the closest matching article or profile row. Check the image selector in both CSS and `assets/js/image-reveal.js` if you change nesting. Keep the observer’s one-time behaviour and visible fallback.
 - Before retiring an asset, check HTML, CSS, JavaScript, social metadata and both viewport variants. Keep scratch files and OS metadata outside the site directory.
 
 ## Colour and navigation
@@ -64,7 +69,7 @@ Centre the page at 87% width up to 1024px. At 740px and below use 90% width, sta
 
 - **Home** pairs introductory copy and social links with the interactive arm. Below it, align the headings, entries and footer links of two internships and two featured projects. Keep dates right-aligned and project links matched to article IDs.
 - **Projects** uses a 28% image column and 6% gap on desktop. Place the image directly inside the article before the text wrapper. Fit the complete image in a 5:3 frame with `object-fit: contain` so diagrams and screenshots remain legible.
-- **Experience** uses a 35% photo column and 5% gap. Keep the date below the organisation. Pair Addverb with the assembly floor and INMAS with `assets/inmas-drdo.png`, keeping the emblem and institute name visible.
+- **Experience** uses a 35% photo column and 5% gap. Keep the date below the organisation. Pair Addverb with the assembly floor and INMAS with `assets/images/experience/inmas-drdo.png`, keeping the emblem and institute name visible.
 - **About** uses the same photo grid with full-width section headings. Academics uses the campus image. Off the Bench pairs ACM with the award photo and TEDx with the team photo. Keep the TEDx title “Founding Licensee and Organizer”.
 
 Use 6px corners on project images and photos. For About and Experience use `img.entry-photo` in a 16:9 frame with `object-fit: cover`. Check faces and labels at both breakpoints. Remove private details from the asset itself before adding it to the site. Supply meaningful alt text for informative images and empty alt text for decorative ones.
@@ -73,11 +78,11 @@ Use 6px corners on project images and photos. For About and Experience use `img.
 
 The copy sets the hero height. On desktop, the SVG and fallback image share `translate: 19px -4%`, `scale: 1.134` and `transform-origin: right 98%`. When resizing, preserve the visible base height and right margin, allowing growth upward and left. Check alignment again when the intro wraps.
 
-Keep the portrait asset and separate joint geometry in `arm.js` for mobile. The hero uses 62% text and 36% artwork with a 2% gap, changing to 67% and 31% at 370px and below. Test the arm control with pointer, touch and keyboard.
+Keep the portrait asset and separate joint geometry in `assets/js/arm.js` for mobile. The hero uses 62% text and 36% artwork with a 2% gap, changing to 67% and 31% at 370px and below. Test the arm control with pointer, touch and keyboard.
 
 ## Motion
 
-Use the existing `--ease-out` curve. Keep text readable while images arrive. Load `image-reveal.js` with `defer` on detail pages. It observes direct child images of articles and profile sections, reveals each once and staggers simultaneous entries by 60ms.
+Use the existing `--ease-out` curve. Keep text readable while images arrive. Load `assets/js/image-reveal.js` with `defer` on detail pages. It observes direct child images of articles and profile sections, reveals each once and staggers simultaneous entries by 60ms.
 
 Images fade in over 250ms and rise from 5% below at 0.97 scale over 280ms. Reduced motion uses a 160ms opacity transition only. Keep images visible without JavaScript. Limit hover motion to devices with hover and a fine pointer. Keep the robot’s joint animation separate from image reveals.
 
@@ -86,11 +91,11 @@ Images fade in over 250ms and rise from 5% below at 0.97 scale over 280ms. Reduc
 - Use `Sheelendra | Scripts` as the homepage browser title. Prefix detail pages with the page name and a middle dot, as in `Projects · Sheelendra | Scripts`.
 - Use `https://sheelscript.dev/` for the home canonical URL and the actual .html path for detail pages. Omit theme parameters, preview parameters and fragments from canonical and Open Graph URLs.
 - Give each page a specific description and matching social preview metadata. Keep the homepage WebSite and Person JSON-LD consistent with the visible profile. Update `sitemap.xml` when pages change and keep its URL in `robots.txt`.
-- Keep the header mark, `favicon.svg`, 48px `favicon.png` and 180px `apple-touch-icon.png` in sync. Preserve the extra padding in the two browser favicons. The header and touch icon use the larger mark.
+- Keep the header mark, `assets/icons/favicon.svg`, 48px `assets/icons/favicon.png` and 180px `assets/icons/apple-touch-icon.png` in sync. Preserve the extra padding in the two browser favicons. The header and touch icon use the larger mark.
 
 ## Before shipping
 
 1. Check the affected pages in both themes at narrow mobile, 740px, 741px and wide desktop widths. Look for overflow, awkward title spacing, clipped photos and robot drift.
 2. Follow internal links, including featured project anchors. Verify focus, dark startup and manual switching, one-time image reveals and reduced motion.
 3. When changing CSS, scripts or icons, update the changed file’s version query on every page that loads it. Verify the browser title, icon, canonical URL and preview image after deployment.
-4. Run `node --check arm.js`, `node --check image-reveal.js` and `node --check theme.js` after script changes. Check the browser console, both robot orientations, repeated arm clicks and image reveals after scrolling. Reload to confirm dark mode returns.
+4. Run `node --check assets/js/arm.js`, `node --check assets/js/image-reveal.js` and `node --check assets/js/theme.js` after script changes. Check the browser console, both robot orientations, repeated arm clicks and image reveals after scrolling. Reload to confirm dark mode returns.

@@ -2,7 +2,7 @@
   // Rigid parts traced in the original drawings' coordinates. The overlapping
   // edges sit behind the bearing covers as the links turn.
   const landscapeArm = {
-    image: 'assets/arm.png',
+    image: 'assets/images/home/arm.png',
     width: 750,
     height: 600,
     // Keep the motor housing continuous under the moving shoulder.
@@ -45,7 +45,7 @@
   };
 
   const portraitArm = {
-    image: 'assets/arm-mobile.jpg',
+    image: 'assets/images/home/arm-mobile.jpg',
     width: 484,
     height: 860,
     socket: 'M179 512 L214 487 L266 506 L312 514 L315 578 L181 579Z',
