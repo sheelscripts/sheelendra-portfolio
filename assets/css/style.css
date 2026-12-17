@@ -499,7 +499,11 @@ h1 .opening {
 .hero small {
   display: block;
   margin-top: .45rem;
-  font-size: clamp(.82rem, 1.25vw, 1rem);
+  font-size: clamp(.6875rem, min(1.48vw, 1.88vh), 1rem);
+}
+
+.location::before {
+  content: "· ";
 }
 
 .hero p {
@@ -644,7 +648,7 @@ h1 .opening {
 
   .hero small {
     margin: .25rem 0;
-    font-size: clamp(.6875rem, 3vw, .875rem);
+    font-size: clamp(.6875rem, 2.1vw, .875rem);
     line-height: 1.45;
     letter-spacing: -.02em;
   }
@@ -694,6 +698,22 @@ h1 .opening {
     text-align: start;
     text-wrap: pretty;
   }
+}
+
+@media (max-width: 530px) {
+  .hero .location {
+    display: block;
+  }
+
+  .location::before {
+    content: none;
+  }
+}
+
+.overview .rovexa-summary {
+  text-align: justify;
+  text-wrap: wrap;
+  hyphens: none;
 }
 
 @media (max-width: 370px) {
