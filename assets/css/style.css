@@ -710,11 +710,6 @@ h1 .opening {
   }
 }
 
-.overview .rovexa-summary {
-  text-align: justify;
-  text-wrap: wrap;
-  hyphens: none;
-}
 
 @media (max-width: 370px) {
   .hero {
