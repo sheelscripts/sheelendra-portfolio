@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Projects · Sheelendra | Scripts</title>
+  <meta name="description" content="Explore Sheelendra’s robotics and software projects, including Rovexa warehouse navigation, Cureva clinical notes and an STM32 controller board.">
+  <link rel="canonical" href="https://sheelscript.dev/projects.html">
+
+  <link rel="icon" type="image/png" sizes="48x48" href="favicon.png?v=18">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg?v=18">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=17">
+
+  <meta property="og:site_name" content="Sheelendra | Scripts">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sheelscript.dev/projects.html">
+  <meta property="og:title" content="Projects · Sheelendra | Scripts">
+  <meta property="og:description" content="Explore Sheelendra’s robotics and software projects, including Rovexa warehouse navigation, Cureva clinical notes and an STM32 controller board.">
+  <meta property="og:image" content="https://sheelscript.dev/assets/stm32-3d.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="stylesheet" href="style.css?v=21">
+  <meta name="theme-color" content="#0c0c0b">
+
+  <script defer src="theme.js?v=19"></script>
+  <script defer src="image-reveal.js?v=19"></script>
+</head>
+
+<body>
+  <header>
+    <a href="index.html" aria-label="Sheelendra home">
+      <svg width="26" height="26" viewBox="0 0 64 64" aria-hidden="true">
+        <g fill="currentColor">
+          <path fill="none" stroke="currentColor" stroke-width="10" stroke-linejoin="round" d="M13 54H38L51 41 13 23 26 10H42"/>
+          <path d="M3 59L7 49H20L24 59ZM39 6H44L49 1H60L56 6H51L47 10 51 14H56L60 19H49L44 14H39Z"/>
+          <circle cx="13" cy="23" r="9"/>
+          <circle cx="51" cy="41" r="9"/>
+          <g fill="var(--paper, #0c0c0b)">
+            <circle cx="13" cy="23" r="3.8"/>
+            <circle cx="51" cy="41" r="3.8"/>
+          </g>
+        </g>
+      </svg>
+    </a>
+
+    <nav aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="projects.html" aria-current="page">Projects</a>
+      <a href="experience.html">Experience</a>
+      <a href="about.html">About</a>
+    </nav>
+
+    <button aria-label="Light theme" aria-pressed="false">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <g><circle cx="12" cy="12" r="6"/><path d="M12 0v4m0 16v4M0 12h4m16 0h4M3 3l3 3m12 12 3 3M3 21l3-3M18 6l3-3"/></g>
+        <path d="M21 14A10 10 0 0 1 10 3a9.2 9.2 0 1 0 11 11Z"/>
+      </svg>
+    </button>
+  </header>
+
+  <main>
+    <h1><span class="opening">Pr</span>oje<span class="ending">cts</span></h1>
+
+    <article id="warehouse">
+      <img src="assets/warehouse.svg" alt="Illustration of a mobile robot rerouting around warehouse shelves">
+      <div>
+        <h2><a href="https://github.com/sheelscripts/my_robot">Rovexa</a></h2>
+
+        <p>
+          When Rovexa loses its place on the warehouse map, it keeps its delivery destination. The
+          <strong>ROS 2 monitor</strong> I wrote checks the robot’s surroundings in eight
+          directions. After five failed checks, Rovexa stops, works out where it is and plots a
+          new route.
+        </p>
+        <small>ROS 2, Nav2, AMCL · Nov 2026</small>
+      </div>
+    </article>
+
+    <article id="cureva">
+      <img src="assets/cureva.png" alt="Cureva workspace for dictating clinical notes">
+      <div>
+        <h2><a href="https://cureva-ai.vercel.app">Cureva</a></h2>
+
+        <p>
+          Doctors can dictate in Hindi or Hinglish, a mix of Hindi and English. Cureva turns the
+          conversation into clinical notes. I built <strong>eight AI agents</strong> that use
+          Indian clinical guidelines to help with triage, prescriptions and paperwork.
+        </p>
+        <small>LangGraph, Supabase, TypeScript · Jun 2026</small>
+        <a class="source" href="https://github.com/sheelscripts/cureva">Source&nbsp;↗</a>
+      </div>
+    </article>
+
+    <article id="aeronyx">
+      <img src="assets/aeronyx.png" alt="Aeronyx dashboard with a map of air quality across Delhi">
+      <div>
+        <h2><a href="https://aero-nyx.vercel.app">Aeronyx</a></h2>
+
+        <p>
+          Aeronyx uses wind data to trace likely sources and forecasts air quality up to 72 hours
+          ahead. I connected air sensors to a live dashboard covering <strong>250 municipal
+          wards</strong> in Delhi, India.
+        </p>
+        <small>ESP32, Python, Next.js · Mar 2026</small>
+        <a class="source" href="https://github.com/sheelscripts/aeronyx">Source&nbsp;↗</a>
+      </div>
+    </article>
+
+    <article id="stm32">
+      <img src="assets/stm32-3d.png" alt="STM32 board layout with labelled UART, SWD and USB connections">
+      <div>
+        <h2><a href="https://github.com/sheelscripts/STM32">STM32 Controller Board</a></h2>
+
+        <p>
+          I designed this two-layer board in KiCad, then used an oscilloscope to check the signals
+          between the controller and its peripherals.
+        </p>
+        <small>KiCad, STM32F103, USB DFU</small>
+      </div>
+    </article>
+
+    <article id="acm">
+      <img src="assets/acm-website.png" alt="Chapter homepage announcing the ACM Emerging Chapter Award honourable mention">
+      <div>
+        <h2><a href="https://usar.acm.org">ACM Chapter Website</a></h2>
+
+        <p>
+          I built the website for our ACM student chapter and live dashboards where we could track
+          readings from our sensors.
+        </p>
+        <small>React, Next.js, WebSockets</small>
+      </div>
+    </article>
+  </main>
+</body>
+</html>

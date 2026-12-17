@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Experience · Sheelendra | Scripts</title>
+  <meta name="description" content="Read about Sheelendra’s work on autonomous warehouse robots at Addverb Technologies and a six-joint robotic arm at INMAS, DRDO.">
+  <link rel="canonical" href="https://sheelscript.dev/experience.html">
+
+  <link rel="icon" type="image/png" sizes="48x48" href="favicon.png?v=18">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg?v=18">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=17">
+
+  <meta property="og:site_name" content="Sheelendra | Scripts">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sheelscript.dev/experience.html">
+  <meta property="og:title" content="Experience · Sheelendra | Scripts">
+  <meta property="og:description" content="Read about Sheelendra’s work on autonomous warehouse robots at Addverb Technologies and a six-joint robotic arm at INMAS, DRDO.">
+  <meta property="og:image" content="https://sheelscript.dev/assets/addverb.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="stylesheet" href="style.css?v=21">
+  <meta name="theme-color" content="#0c0c0b">
+
+  <script defer src="theme.js?v=19"></script>
+  <script defer src="image-reveal.js?v=19"></script>
+</head>
+
+<body>
+  <header>
+    <a href="index.html" aria-label="Sheelendra home">
+      <svg width="26" height="26" viewBox="0 0 64 64" aria-hidden="true">
+        <g fill="currentColor">
+          <path fill="none" stroke="currentColor" stroke-width="10" stroke-linejoin="round" d="M13 54H38L51 41 13 23 26 10H42"/>
+          <path d="M3 59L7 49H20L24 59ZM39 6H44L49 1H60L56 6H51L47 10 51 14H56L60 19H49L44 14H39Z"/>
+          <circle cx="13" cy="23" r="9"/>
+          <circle cx="51" cy="41" r="9"/>
+          <g fill="var(--paper, #0c0c0b)">
+            <circle cx="13" cy="23" r="3.8"/>
+            <circle cx="51" cy="41" r="3.8"/>
+          </g>
+        </g>
+      </svg>
+    </a>
+
+    <nav aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="projects.html">Projects</a>
+      <a href="experience.html" aria-current="page">Experience</a>
+      <a href="about.html">About</a>
+    </nav>
+
+    <button aria-label="Light theme" aria-pressed="false">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <g><circle cx="12" cy="12" r="6"/><path d="M12 0v4m0 16v4M0 12h4m16 0h4M3 3l3 3m12 12 3 3M3 21l3-3M18 6l3-3"/></g>
+        <path d="M21 14A10 10 0 0 1 10 3a9.2 9.2 0 1 0 11 11Z"/>
+      </svg>
+    </button>
+  </header>
+
+  <main>
+    <h1><span class="opening">Expe</span><span class="pair-ri">r</span>i<span class="ending">ence</span></h1>
+
+    <article>
+
+      <img class="entry-photo" src="assets/addverb.jpg" alt="Robots on the Addverb assembly floor">
+      <div>
+        <h2>Mobile Robotics Trainee</h2>
+        <div class="org"><a href="https://addverb.ai/">Addverb Technologies</a></div>
+        <small>Aug to Oct 2026</small>
+
+        <p>
+          Zota, an autonomous warehouse robot, kept reporting obstacles in its path. I traced the
+          false alarms to its laser scanner, which was picking up reflections from Zota’s own
+          antenna.
+        </p>
+
+        <p>
+          Zota moves trolleys. I corrected a drift that threw it off course as it lined up with a
+          trolley or charger, and fixed a bug that caused collisions when it pulled away.
+        </p>
+
+        <p>
+          I connected Zota to the fleet management system and changed how we sent software
+          updates. Sending only the parts that changed cut one download <strong>from 6 GB to 383
+          MB</strong>.
+        </p>
+      </div>
+    </article>
+
+    <article>
+
+      <img class="entry-photo" src="assets/inmas-drdo.png" alt="INMAS building and DRDO emblem">
+      <div>
+        <h2>Medical Robotics Trainee</h2>
+        <div class="org"><a href="https://drdo.gov.in/drdo/index.php/en/organisation/about-drdo">INMAS, DRDO</a></div>
+        <small>Jul to Aug 2025</small>
+
+        <p>
+          At the Institute of Nuclear Medicine and Allied Sciences (INMAS), I built a six-joint
+          robotic arm and wrote an Android app to control it in real time. The institute is part
+          of India’s Defence Research and Development Organisation (DRDO).
+        </p>
+
+        <p>
+          The arm sent motion, force and pressure readings over Bluetooth. My software logged the
+          readings and flagged unusual values, helping us bring <strong>calibration error below
+          3%</strong>.
+        </p>
+      </div>
+    </article>
+  </main>
+</body>
+</html>
