@@ -553,7 +553,13 @@ h1 .opening {
   line-height: 1.4;
 }
 
+.overview section > a::after {
+  content: " →";
+  color: var(--accent);
+}
+
 .overview section > a {
+  color: var(--ink);
   justify-self: start;
   padding-top: .8rem;
   font-size: .9rem;
@@ -629,7 +635,7 @@ h1 .opening {
 
   .hero h1 {
     margin-top: 1.625rem;
-    font-size: 9vw;
+    font-size: 8.5vw;
   }
 
   .hero .arm {
