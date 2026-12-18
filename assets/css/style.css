@@ -688,6 +688,11 @@ h1 .opening {
     padding: 1.5rem 0;
   }
 
+  .hero > div {
+    box-sizing: border-box;
+    padding-inline-end: .75rem;
+  }
+
   .hero h1 {
     margin-top: 1.625rem;
   }
