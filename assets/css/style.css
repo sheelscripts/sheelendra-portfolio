@@ -696,7 +696,7 @@ h1 .opening {
     /* The portrait pedestal ends at 95% and mobile icons are 16px. */
     bottom: 14px;
     translate: 0 5%;
-    right: 0;
+    right: -6px;
     height: min(calc((100% - 14px) / .95), 258cqw);
     aspect-ratio: 484 / 860;
   }
