@@ -534,6 +534,7 @@ h1 .opening {
 }
 
 .hero p:first-of-type {
+  text-align: start;
   line-height: 1.55;
 }
 
@@ -710,6 +711,11 @@ h1 .opening {
   .hero p {
     font-size: clamp(.9rem, 3.7vw, 1rem);
     margin: .65rem 0 .4rem;
+  }
+
+  .hero .keep-word {
+    white-space: nowrap;
+    hyphens: none;
   }
 
   .hero .social-intro {
