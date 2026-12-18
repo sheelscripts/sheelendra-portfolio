@@ -534,7 +534,7 @@ h1 .opening {
 }
 
 .hero p:first-of-type {
-  text-align: start;
+  text-align: justify;
   line-height: 1.55;
 }
 
