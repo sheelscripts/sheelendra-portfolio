@@ -21,11 +21,12 @@
   <meta property="og:image" content="https://sheelscript.dev/assets/images/projects/stm32-3d.png">
   <meta name="twitter:card" content="summary_large_image">
 
-  <link rel="stylesheet" href="assets/css/style.css?v=33">
+  <link rel="stylesheet" href="assets/css/style.css?v=40">
   <meta name="theme-color" content="#0c0c0b">
 
   <script src="assets/js/theme.js?v=34"></script>
-  <script defer src="assets/js/image-reveal.js?v=33"></script>
+  <script defer src="assets/js/image-reveal.js?v=34"></script>
+  <script defer src="assets/js/sound.js?v=3"></script>
 </head>
 
 <body>
@@ -52,7 +53,7 @@
       <a href="/about">About</a>
     </nav>
 
-    <button aria-label="Light theme" aria-pressed="false">
+    <button class="theme" aria-label="Light theme" aria-pressed="false">
       <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
         <g><circle cx="12" cy="12" r="6"/><path d="M12 0v4m0 16v4M0 12h4m16 0h4M3 3l3 3m12 12 3 3M3 21l3-3M18 6l3-3"/></g>
         <path d="M21 14A10 10 0 0 1 10 3a9.2 9.2 0 1 0 11 11Z"/>
@@ -64,11 +65,11 @@
     <h1><span class="opening">Pr</span>oje<span class="ending">cts</span></h1>
 
     <article id="warehouse">
-      <a class="image-link" href="https://github.com/sheelscripts/my_robot" aria-label="Rovexa">
+      <a class="image-link" href="https://github.com/sheelscripts/rovexa" aria-label="Rovexa">
         <img src="assets/images/projects/warehouse.svg" alt="Illustration of a mobile robot rerouting around warehouse shelves">
       </a>
       <div>
-        <h2><a href="https://github.com/sheelscripts/my_robot">Rovexa</a></h2>
+        <h2><a href="https://github.com/sheelscripts/rovexa">Rovexa</a></h2>
 
         <p>
           When Rovexa loses its place on the warehouse map, it keeps its delivery destination. The
@@ -125,7 +126,7 @@
           I designed this two-layer board in KiCad, then used an oscilloscope to check the signals
           between the controller and its peripherals.
         </p>
-        <small>KiCad, STM32F103, USB DFU</small>
+        <small>KiCad, STM32F103, USB DFU · Jan 2026</small>
       </div>
     </article>
 
@@ -137,10 +138,10 @@
         <h2><a href="https://usar.acm.org">ACM Chapter Website</a></h2>
 
         <p>
-          I built the website for our ACM student chapter and live dashboards where we could track
-          readings from our sensors.
+          I built our ACM student chapter’s website and automated releases. That cut deployment
+          time by 35%.
         </p>
-        <small>React, Next.js, WebSockets</small>
+        <small>React, Next.js · Nov 2025</small>
       </div>
     </article>
   </main>

@@ -80,11 +80,13 @@ Keep the static picture inside `<noscript>` to prevent a flash before the SVG lo
 
 Keep the portrait asset and separate joint geometry in `assets/js/arm.js` for mobile. The hero uses 62% text and 36% artwork with a 2% gap, changing to 67% and 31% at 370px and below. Test the arm control with pointer, touch and keyboard.
 
+Keep paragraphs justified at all widths. Allow automatic hyphenation only for words of at least nine characters with four characters on each side. Use manual hyphenation where these limits are unsupported.
+
 ## Motion
 
 Use the existing `--ease-out` curve. Keep text readable while images arrive. Load `assets/js/image-reveal.js` with `defer` on detail pages. It observes images inside `.image-link` anchors, reveals each once and staggers simultaneous entries by 60ms.
 
-Images fade in over 250ms and rise from 5% below at 0.97 scale over 280ms. Reduced motion uses a 160ms opacity transition only. Keep images visible without JavaScript. Limit hover motion to devices with hover and a fine pointer. Keep the robot’s joint animation separate from image reveals.
+Entry text starts at 70ms and visible photos at 130ms. Only initially offscreen photos use the scroll reveal. These images fade in over 250ms and rise from 5% below at 0.97 scale over 280ms. Reduced motion uses a 160ms opacity transition only. Keep images visible without JavaScript. Limit hover motion to devices with hover and a fine pointer. Keep the robot’s joint animation separate from image reveals.
 
 ## Branding and search
 

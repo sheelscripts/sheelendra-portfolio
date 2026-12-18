@@ -34,11 +34,6 @@ a {
   text-decoration: none;
 }
 
-nav a {
-  color: var(--soft);
-  padding-block: .65rem;
-}
-
 nav [aria-current] {
   color: var(--accent);
 }
@@ -61,10 +56,14 @@ nav {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: clamp(1rem, 3vw, 2.2rem);
 }
 
-nav {
-  gap: clamp(1rem, 3vw, 2.2rem);
+nav a {
+  color: var(--soft);
+  display: flex;
+  align-items: center;
+  min-height: 44px;
 }
 
 header {
@@ -105,11 +104,11 @@ header button svg > * {
   transition: opacity 120ms ease;
 }
 
-header button svg > path, .light header button g {
+.theme svg > path, .light .theme g {
   opacity: 0;
 }
 
-.light header button svg > path {
+.light .theme svg > path {
   opacity: 1;
 }
 
@@ -118,15 +117,15 @@ header button svg > path, .light header button g {
     transition: opacity 120ms ease, transform 200ms var(--ease-out);
   }
 
-  header button svg > path {
+  .theme svg > path {
     transform: rotate(-35deg) scale(.9);
   }
 
-  .light header button svg > path {
+  .light .theme svg > path {
     transform: none;
   }
 
-  .light header button g {
+  .light .theme g {
     transform: rotate(35deg) scale(.9);
   }
 }
@@ -196,6 +195,7 @@ h2 a:is(:focus-visible, :active) {
 }
 
 a, button {
+  transition: color 140ms ease, opacity 120ms ease;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
 }
@@ -230,9 +230,16 @@ h3 {
 
 p {
   margin: 0;
-  text-align: justify;
-  hyphens: auto;
   color: var(--soft);
+  text-align: justify;
+  hyphens: manual;
+}
+
+@supports (hyphenate-limit-chars: 9 4 4) {
+  p {
+    hyphens: auto;
+    hyphenate-limit-chars: 9 4 4;
+  }
 }
 
 small {
@@ -567,6 +574,7 @@ h1 .opening {
 }
 
 .overview section > a::after {
+  display: inline-block;
   content: " →";
   color: var(--accent);
 }
@@ -577,6 +585,20 @@ h1 .opening {
   padding-top: .8rem;
   font-size: .9rem;
   font-weight: 500;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .overview section > a::after {
+    transition: transform 160ms var(--ease-out);
+  }
+
+  .overview section > a:hover::after {
+    transform: translateX(3px);
+  }
+}
+
+.overview section > a:focus-visible {
+  transition: none;
 }
 
 /* Mobile layout */
@@ -600,6 +622,7 @@ h1 .opening {
   }
 
   nav {
+    justify-self: center;
     gap: clamp(.5rem, 3vw, 1.4rem);
     font-size: clamp(.8rem, 3.6vw, 1rem);
   }
@@ -663,8 +686,6 @@ h1 .opening {
   }
 
   .hero p {
-    text-align: start;
-    text-wrap: pretty;
     font-size: clamp(.9rem, 3.7vw, 1rem);
     margin: .65rem 0 .4rem;
   }
@@ -704,8 +725,6 @@ h1 .opening {
 
   .overview p {
     line-height: 1.4;
-    text-align: start;
-    text-wrap: pretty;
   }
 }
 
@@ -735,11 +754,12 @@ h1 .opening {
   }
 
   nav {
-    gap: .45rem;
+    gap: .4rem;
+    font-size: .75rem;
   }
 }
 
-/* Introduce the name, then fade in the drawing. */
+/* Shared page entrance */
 @media (prefers-reduced-motion: no-preference) {
 
   /* Reserve the border space while its visible stroke draws. */
@@ -758,11 +778,11 @@ h1 .opening {
     animation: divider 580ms 130ms cubic-bezier(.35, 0, .2, 1) backwards;
   }
 
-  .hero h1 {
+  h1 {
     animation: headline 520ms var(--ease-out) backwards;
   }
 
-  .hero h1::after {
+  h1::after {
     display: inline-block;
     animation: settle 280ms 420ms var(--ease-out) backwards;
   }
@@ -775,19 +795,34 @@ h1 .opening {
     animation: drawing 420ms 130ms var(--ease-out) backwards;
   }
 
-  main > h1 {
-    animation: headline 280ms var(--ease-out) backwards;
+  .image-link {
+    animation: drawing 280ms 130ms var(--ease-out) backwards;
   }
 
-  h2, .overview h3, .org {
+  :is(article, .profile) > div {
+    animation: entry 280ms 70ms var(--ease-out) backwards;
+  }
+
+  .overview li:focus-within,
+  .image-link:focus-visible,
+  :is(article, .profile) > div:focus-within {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .profile > h2 {
+    animation: lift 250ms 70ms var(--ease-out) backwards;
+  }
+
+  .overview h2, .overview li {
     animation: lift 250ms 130ms var(--ease-out) backwards;
   }
 
-  .overview h3, .org {
+  .overview li {
     animation-delay: 200ms;
   }
 
-  .overview li + li h3 {
+  .overview li + li {
     animation-delay: 260ms;
   }
 
@@ -810,6 +845,13 @@ h1 .opening {
 @keyframes divider {
   from {
     transform: scaleX(0);
+  }
+}
+
+@keyframes entry {
+  from {
+    opacity: 0;
+    transform: translateY(.5rem);
   }
 }
 
@@ -881,6 +923,33 @@ h1 .opening {
   }
 }
 
+/* Keep link feedback independent of the image's staggered entrance. */
+.image-link {
+  transition: opacity 120ms ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .image-link {
+    transition: opacity 120ms ease, transform 160ms var(--ease-out);
+  }
+
+  .image-link:active:not(:focus-visible) {
+    transform: scale(.98);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .image-link:hover:not(:active, :focus-visible) {
+    opacity: .92;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .image-link:hover:not(:active, :focus-visible) {
+    transform: translateY(-2px) scale(1.015);
+  }
+}
+
 /* Image reveals */
 .image-link > img {
   border-radius: 6px;
@@ -901,4 +970,12 @@ h1 .opening {
   img.awaiting-reveal {
     transform: translateY(5%) scale(.97);
   }
+}
+
+
+.image-link:focus-visible,
+.image-link:focus-visible > img {
+  opacity: 1;
+  transform: none;
+  transition: none;
 }

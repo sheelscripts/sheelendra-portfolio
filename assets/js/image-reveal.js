@@ -4,12 +4,17 @@
     let delay = 0;
 
     for (const { target, isIntersecting } of entries) {
-      if (!isIntersecting) continue;
+      // CSS handles images already visible when the page opens.
+      if (!isIntersecting) {
+        target.classList.add('awaiting-reveal');
+        continue;
+      }
+
+      observer.unobserve(target);
+      if (!target.classList.contains('awaiting-reveal')) continue;
 
       target.style.transitionDelay = delay + 'ms';
       target.classList.remove('awaiting-reveal');
-      observer.unobserve(target);
-
       delay += staggerMs;
     }
   }
@@ -20,7 +25,6 @@
     const images = document.querySelectorAll('.image-link > img');
 
     for (const image of images) {
-      image.classList.add('awaiting-reveal');
       observer.observe(image);
     }
   }
