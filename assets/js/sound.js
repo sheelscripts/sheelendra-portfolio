@@ -11,43 +11,44 @@
       (control.pathname !== location.pathname || !control.hash);
   }
 
-  // Pitch and decay keep each interaction distinct at the same low volume.
-  function voice(control) {
-    if (control.matches('.arm')) return [220, .075];
-    if (control.matches('.theme')) {
-      return document.documentElement.classList.contains('light') ? [330, .09] : [660, .09];
-    }
-    if (control.matches('.image-link')) return [392, .065];
-    if (control.closest('.social')) return [740, .045];
-    if (isPageLink(control)) return [523, .082];
-    return [587, .052];
+  function clickRate(control) {
+    if (control.matches('.arm')) return .8;
+    if (control.matches('.theme')) return 1.12;
+    if (control.matches('.image-link')) return .9;
+    if (control.closest('.social')) return 1.18;
+    return isPageLink(control) ? 1 : 1.06;
   }
+
+  // A damped tap with a short, filtered noise burst for the switch contact.
+  function makeClick(audio) {
+    const rate = audio.sampleRate;
+    const buffer = audio.createBuffer(1, Math.ceil(rate * .024), rate);
+    const samples = buffer.getChannelData(0);
+    let noise = 0;
+
+    for (let i = 0; i < samples.length; i++) {
+      const t = i / rate;
+      noise += .32 * (Math.random() * 2 - 1 - noise);
+      const tap = Math.sin(2 * Math.PI * 690 * t) * Math.exp(-310 * t);
+      const contact = noise * Math.exp(-570 * t);
+      samples[i] = Math.min(1, t / .0004) * (.014 * tap + .008 * contact);
+    }
+    return buffer;
+  }
+
+  let clickBuffer;
 
   function play(control) {
     try {
       context ??= new Audio({ latencyHint: 'interactive' });
       if (context.state !== 'running') context.resume().catch(() => {});
+      clickBuffer ??= makeClick(context);
 
-      const [pitch, duration] = voice(control);
-      const start = context.currentTime;
-      const gain = isPageLink(control) ? .085 : .038;
-
-      // A soft fundamental with a shorter, bell-like overtone.
-      for (const [frequency, level, length] of [
-        [pitch, gain, duration],
-        [pitch * 2.03, .012, duration * .45]
-      ]) {
-        const tone = context.createOscillator();
-        const volume = context.createGain();
-        tone.frequency.setValueAtTime(frequency * 1.08, start);
-        tone.frequency.exponentialRampToValueAtTime(frequency, start + .009);
-        volume.gain.setValueAtTime(0, start);
-        volume.gain.linearRampToValueAtTime(level, start + .002);
-        volume.gain.exponentialRampToValueAtTime(.0001, start + length);
-        tone.connect(volume).connect(context.destination);
-        tone.start(start);
-        tone.stop(start + length);
-      }
+      const source = context.createBufferSource();
+      source.buffer = clickBuffer;
+      source.playbackRate.value = clickRate(control) * (.98 + Math.random() * .04);
+      source.connect(context.destination);
+      source.start();
       return true;
     } catch {
       // Keep navigation available when the browser blocks audio.
@@ -81,7 +82,7 @@
     clearTimeout(navigationTimer);
     if (!play(control)) return;
     event.preventDefault();
-    navigationTimer = setTimeout(() => location.assign(control.href), 85);
+    navigationTimer = setTimeout(() => location.assign(control.href), 50);
   });
 
   window.addEventListener('pagehide', () => clearTimeout(navigationTimer));
