@@ -261,11 +261,21 @@ article, .profile {
   scroll-margin-top: 1rem;
 }
 
+.image-link {
+  display: block;
+  min-width: 0;
+  align-self: center;
+  border-radius: 6px;
+}
+
+.image-link:has(.entry-photo) {
+  align-self: start;
+}
+
 article img {
   aspect-ratio: 5 / 3;
   object-fit: contain;
   background: color-mix(in srgb, var(--ink) 6%, transparent);
-  align-self: center;
 }
 
 main > h1 + :is(article, .profile), article:target {
@@ -329,10 +339,9 @@ article div small {
 img.entry-photo {
   aspect-ratio: 16 / 9;
   object-fit: cover;
-  align-self: start;
 }
 
-.profile > div + .entry-photo {
+.profile > div + .image-link {
   margin-top: 2rem;
 }
 
@@ -346,7 +355,7 @@ article:has(.entry-photo) small {
     column-gap: 5%;
   }
 
-  .profile > div + .entry-photo + div {
+  .profile > div + .image-link + div {
     margin-top: 2rem;
   }
 }
@@ -356,7 +365,7 @@ article:has(.entry-photo) small {
     margin-bottom: 0;
   }
 
-  .profile > div + .entry-photo {
+  .profile > div + .image-link {
     margin-top: .7rem;
   }
 
@@ -873,7 +882,7 @@ h1 .opening {
 }
 
 /* Image reveals */
-:is(article, .profile) > img {
+.image-link > img {
   border-radius: 6px;
   transition: opacity 160ms ease;
 }
@@ -885,7 +894,7 @@ h1 .opening {
 }
 
 @media screen and (prefers-reduced-motion: no-preference) {
-  :is(article, .profile) > img {
+  .image-link > img {
     transition: opacity 250ms var(--ease-out), transform 280ms var(--ease-out);
   }
 

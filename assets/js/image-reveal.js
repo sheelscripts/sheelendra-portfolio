@@ -17,7 +17,7 @@
   // Leave images visible when the browser cannot observe them.
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver(revealImages);
-    const images = document.querySelectorAll('article > img, .profile > img');
+    const images = document.querySelectorAll('.image-link > img');
 
     for (const image of images) {
       image.classList.add('awaiting-reveal');

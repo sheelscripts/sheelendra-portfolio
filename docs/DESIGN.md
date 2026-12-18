@@ -6,7 +6,7 @@ Recruiters and potential collaborators should be able to scan the work on a phon
 
 ## Code structure
 
-The site opens directly from disk. Keep asset paths relative and use deferred classic scripts so the site also works without a build step. For a local HTTP preview, run `python3 serve.py` from the portfolio directory and open `http://127.0.0.1:8180/`.
+The site opens directly from disk. Keep asset paths relative and use deferred classic scripts except for the early theme setup so the site also works without a build step. For a local HTTP preview, run `python3 serve.py` from the portfolio directory and open `http://127.0.0.1:8180/`.
 
 | File | Responsibility |
 | --- | --- |
@@ -35,7 +35,7 @@ The site opens directly from disk. Keep asset paths relative and use deferred cl
 
 ## Colour and navigation
 
-Use the CSS variables for both themes. Start every page load in dark mode, including reloads and older links with `?light`. The theme switch applies to the current page only.
+Use the CSS variables for both themes. Default to dark on the first visit. Load `theme.js` without `defer` in the head to restore `portfolio-theme` from local storage before first paint. Keep the choice across navigation, tabs and reloads.
 
 | Token | Dark | Light | Use |
 | --- | --- | --- | --- |
@@ -68,7 +68,7 @@ The heading spans adjust specific letter pairs. Preserve their boundaries withou
 Centre the page at 87% width up to 1024px. At 740px and below use 90% width, stack detail entries with images first and stack the home overview sections. The home hero stays side by side.
 
 - **Home** pairs introductory copy and social links with the interactive arm. Below it, align the headings, entries and footer links of two internships and two featured projects. Keep dates right-aligned and project links matched to article IDs.
-- **Projects** uses a 28% image column and 6% gap on desktop. Place the image directly inside the article before the text wrapper. Fit the complete image in a 5:3 frame with `object-fit: contain` so diagrams and screenshots remain legible.
+- **Projects** uses a 28% image column and 6% gap on desktop. Wrap each image in an `.image-link` anchor before the text wrapper. Match the title or organisation link and give the anchor its destination name. Fit the complete image in a 5:3 frame with `object-fit: contain` so diagrams and screenshots remain legible.
 - **Experience** uses a 35% photo column and 5% gap. Keep the date below the organisation. Pair Addverb with the assembly floor and INMAS with `assets/images/experience/inmas-drdo.png`, keeping the emblem and institute name visible.
 - **About** uses the same photo grid with full-width section headings. Academics uses the campus image. Off the Bench pairs ACM with the award photo and TEDx with the team photo. Keep the TEDx title “Founding Licensee and Organizer”.
 
@@ -82,7 +82,7 @@ Keep the portrait asset and separate joint geometry in `assets/js/arm.js` for mo
 
 ## Motion
 
-Use the existing `--ease-out` curve. Keep text readable while images arrive. Load `assets/js/image-reveal.js` with `defer` on detail pages. It observes direct child images of articles and profile sections, reveals each once and staggers simultaneous entries by 60ms.
+Use the existing `--ease-out` curve. Keep text readable while images arrive. Load `assets/js/image-reveal.js` with `defer` on detail pages. It observes images inside `.image-link` anchors, reveals each once and staggers simultaneous entries by 60ms.
 
 Images fade in over 250ms and rise from 5% below at 0.97 scale over 280ms. Reduced motion uses a 160ms opacity transition only. Keep images visible without JavaScript. Limit hover motion to devices with hover and a fine pointer. Keep the robot’s joint animation separate from image reveals.
 
@@ -98,4 +98,4 @@ Images fade in over 250ms and rise from 5% below at 0.97 scale over 280ms. Reduc
 1. Check the affected pages in both themes at narrow mobile, 740px, 741px and wide desktop widths. Look for overflow, awkward title spacing, clipped photos and robot drift.
 2. Follow internal links, including featured project anchors. Verify focus, dark startup and manual switching, one-time image reveals and reduced motion.
 3. When changing CSS, scripts or icons, update the changed file’s version query on every page that loads it. Verify the browser title, icon, canonical URL and preview image after deployment.
-4. Run `node --check assets/js/arm.js`, `node --check assets/js/image-reveal.js` and `node --check assets/js/theme.js` after script changes. Check the browser console, both robot orientations, repeated arm clicks and image reveals after scrolling. Reload to confirm dark mode returns.
+4. Run `node --check assets/js/arm.js`, `node --check assets/js/image-reveal.js` and `node --check assets/js/theme.js` after script changes. Check the browser console, both robot orientations, repeated arm clicks and image reveals after scrolling. Reload to confirm the selected theme persists.
