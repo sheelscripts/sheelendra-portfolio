@@ -39,6 +39,10 @@
     if (location.protocol === 'file:') {
       for (const link of document.querySelectorAll('a[href^="/"]')) {
         const [page, anchor] = link.getAttribute('href').slice(1).split('#');
+        if (page === 'cv') {
+          link.href = 'assets/documents/sheelendra_cv.pdf';
+          continue;
+        }
         link.href = (page || 'index') + '.html' + (anchor ? '#' + anchor : '');
       }
     }

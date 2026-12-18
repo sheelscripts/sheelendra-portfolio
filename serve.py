@@ -6,9 +6,18 @@ pages = {"/experience", "/projects", "/about"}
 
 
 class PortfolioHandler(SimpleHTTPRequestHandler):
+    def end_headers(self):
+        if urlsplit(self.path).path == "/assets/documents/sheelendra_cv.pdf":
+            self.send_header("Content-Disposition", 'inline; filename="sheelendra_cv.pdf"')
+        super().end_headers()
+
     def send_head(self):
         url = urlsplit(self.path)
         path = url.path
+        if path == "/cv":
+            self.path = "/assets/documents/sheelendra_cv.pdf"
+            return super().send_head()
+
         clean = path.removesuffix(".html").rstrip("/")
         if path == "/index.html":
             clean = "/"

@@ -14,7 +14,7 @@
 }
 
 body {
-  width: min(87%, 1024px);
+  width: min(87%, 960px);
   margin: auto;
   font: 1rem/1.55 "Helvetica Neue", Arial, sans-serif;
 }
@@ -136,7 +136,7 @@ header button:focus-visible svg > * {
 
 /* Typography */
 h1 {
-  font: normal clamp(3rem, min(7vw, 9vh), 4.75rem)/1.08 "Times New Roman", serif;
+  font: normal clamp(2.75rem, min(6.3vw, 8vh), 4.25rem)/1.08 "Times New Roman", serif;
   letter-spacing: -.025em;
   margin: 0;
 }
@@ -395,10 +395,21 @@ article:has(.entry-photo) small {
 }
 
 .social a {
+  color: var(--accent);
   display: grid;
   place-items: center;
   width: 44px;
   height: 44px;
+}
+
+.social a:focus-visible {
+  outline-color: var(--accent);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .social a:hover {
+    color: var(--ink);
+  }
 }
 
 .social svg {
@@ -416,10 +427,6 @@ article:has(.entry-photo) small {
 
 .hero {
   padding: clamp(1.5rem, 3.6svh, 2.5rem) 0;
-}
-
-.hero h1 {
-  font-size: clamp(2.75rem, min(6.3vw, 8vh), 4.25rem);
 }
 
 h1 .ending {
@@ -445,6 +452,7 @@ h1 .opening {
 
 /* The copy sets the row height. Align the drawing with the visible type and icons. */
 .arm {
+  container-type: inline-size;
   position: relative;
   margin: 0;
   padding: 0;
@@ -459,12 +467,6 @@ h1 .opening {
     top: .5rem;
   }
 
-
-  .arm :is(svg, img) {
-    translate: 19px -4%;
-    transform-origin: right 98%;
-    scale: 1.134;
-  }
 
   .home {
     min-height: 100svh;
@@ -491,11 +493,14 @@ h1 .opening {
 
 .arm svg, .hero img {
   position: absolute;
-  inset: 0;
-  height: 100%;
-  width: 100%;
-  object-position: right center;
-  object-fit: contain;
+  /* The pedestal ends 90% down the landscape drawing. The icons
+     end 13px above the bottom of their 44px links. */
+  bottom: 13px;
+  translate: 0 10%;
+  right: -19px;
+  height: min(calc((114% - 13px) / .9), 94cqw);
+  width: auto;
+  aspect-ratio: 750 / 600;
   filter: contrast(1.1);
 }
 
@@ -526,6 +531,19 @@ h1 .opening {
   font-size: clamp(1.05rem, min(1.65vw, 2.4vh), 1.2rem);
   margin: .65em 0;
   line-height: 1.45;
+}
+
+.hero p:first-of-type {
+  line-height: 1.55;
+}
+
+.hero p:first-of-type strong {
+  letter-spacing: .012em;
+}
+
+.social-intro strong {
+  color: var(--accent);
+  font-weight: 600;
 }
 
 /* Align the two titles, both entry rows and the bottom links. */
@@ -634,7 +652,7 @@ h1 .opening {
   }
 
   h1 {
-    font-size: 12vw;
+    font-size: 8.5vw;
   }
 
   main > h1 {
@@ -671,11 +689,15 @@ h1 .opening {
 
   .hero h1 {
     margin-top: 1.625rem;
-    font-size: 8.5vw;
   }
 
-  .hero .arm {
-    margin-bottom: .5rem;
+  .arm svg, .hero img {
+    /* The portrait pedestal ends at 95% and mobile icons are 16px. */
+    bottom: 14px;
+    translate: 0 5%;
+    right: 0;
+    height: min(calc((100% - 14px) / .95), 258cqw);
+    aspect-ratio: 484 / 860;
   }
 
   .hero small {
@@ -688,6 +710,13 @@ h1 .opening {
   .hero p {
     font-size: clamp(.9rem, 3.7vw, 1rem);
     margin: .65rem 0 .4rem;
+  }
+
+  .hero .social-intro {
+    margin-block: .65rem 0;
+    text-align: start;
+    text-wrap: balance;
+    hyphens: none;
   }
 
   .social {
@@ -740,10 +769,6 @@ h1 .opening {
 
 
 @media (max-width: 370px) {
-  .hero {
-    grid-template-columns: 67% 31%;
-  }
-
   .arm {
     margin-right: -4vw;
   }
@@ -756,6 +781,12 @@ h1 .opening {
   nav {
     gap: .4rem;
     font-size: .75rem;
+  }
+}
+
+@media (max-width: 345px) {
+  .hero .social-intro {
+    font-size: .8125rem;
   }
 }
 
@@ -785,6 +816,23 @@ h1 .opening {
   h1::after {
     display: inline-block;
     animation: settle 280ms 420ms var(--ease-out) backwards;
+  }
+
+  .hero p:first-of-type {
+    animation: entry 280ms 100ms var(--ease-out) backwards;
+  }
+
+  .hero .social-intro {
+    animation: entry 250ms 200ms var(--ease-out) backwards;
+  }
+
+  .hero .social {
+    animation: entry 250ms 260ms var(--ease-out) backwards;
+  }
+
+  .hero .social:focus-within {
+    opacity: 1 !important;
+    transform: none !important;
   }
 
   .hero small {
@@ -904,7 +952,7 @@ h1 .opening {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  h1, h2 {
+  h1, h2, .hero p:first-of-type, .hero .social-intro, .hero .social {
     animation: soften 160ms ease;
   }
 

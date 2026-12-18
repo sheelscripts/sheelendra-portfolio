@@ -7,7 +7,7 @@
   let navigationTimer;
 
   function isPageLink(control) {
-    return control.matches('a[href]') && control.origin === location.origin &&
+    return !control.target && control.matches('a[href]:not([download])') && control.origin === location.origin &&
       (control.pathname !== location.pathname || !control.hash);
   }
 
